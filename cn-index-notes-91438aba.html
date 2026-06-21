@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wtt · 简明指南与访问提醒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f3f5f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-wrapper {
+            max-width: 1050px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Hero 区 */
+        .hero {
+            text-align: center;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 450;
+            letter-spacing: 0.02em;
+            color: #1e2a36;
+        }
+
+        .hero .sub {
+            margin-top: 0.8rem;
+            font-size: 1rem;
+            color: #5d6f7e;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 1.2rem;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            background: #e4e9ef;
+            color: #2c3e50;
+            font-size: 0.85rem;
+            border: 1px solid #d0d8e0;
+            letter-spacing: 0.3px;
+        }
+
+        /* 卡片通用样式 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 1.6rem 1.9rem;
+            border: 1px solid #e1e7ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.2s ease, transform 0.15s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 450;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #f0f2f5;
+            padding-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+            color: #1e2a36;
+        }
+
+        .card p, .card li {
+            font-size: 0.96rem;
+            color: #3d4e5e;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 0.3rem 0;
+            position: relative;
+            padding-left: 1.1rem;
+        }
+
+        .card li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #809aaa;
+            font-weight: 600;
+        }
+
+        .card .meta-note {
+            margin-top: 1rem;
+            font-size: 0.88rem;
+            color: #6e7f8e;
+            border-top: 1px solid #eef1f4;
+            padding-top: 0.9rem;
+        }
+
+        /* 主视觉卡片（占两列） */
+        .card-feature {
+            grid-column: span 2;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2rem 2rem;
+            border: 1px solid #e1e7ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .card-feature .inner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .card-feature .visual-placeholder {
+            flex: 1 1 200px;
+            min-height: 140px;
+            background: #f0f4f9;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #dce3ea;
+            color: #6e7f8e;
+            font-size: 0.9rem;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .card-feature .text-block {
+            flex: 2 1 280px;
+        }
+
+        .card-feature .text-block h2 {
+            font-size: 1.5rem;
+            font-weight: 440;
+            margin-bottom: 0.6rem;
+            color: #1e2a36;
+        }
+
+        .card-feature .text-block p {
+            font-size: 0.98rem;
+            color: #3d4e5e;
+            margin-bottom: 0.6rem;
+        }
+
+        .card-feature .text-block .link-sentence {
+            margin-top: 0.8rem;
+            font-size: 0.97rem;
+        }
+
+        /* 适合人群单独成行 */
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 430;
+            margin: 2rem 0 1.2rem;
+            color: #1e2a36;
+            border-left: 4px solid #bccbd6;
+            padding-left: 1rem;
+        }
+
+        /* 提示/FAQ 摘要卡片 */
+        .note-strip {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e1e7ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            margin: 2rem 0;
+        }
+
+        .note-strip h3 {
+            font-size: 1.1rem;
+            font-weight: 450;
+            margin-bottom: 0.6rem;
+            color: #1e2a36;
+        }
+
+        .note-strip p, .note-strip .faq-item {
+            font-size: 0.95rem;
+            color: #3d4e5e;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item strong {
+            font-weight: 500;
+            color: #1e2a36;
+        }
+
+        .faq-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f3f6;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6e7f8e;
+            border-top: 1px solid #dce2e9;
+            padding-top: 1.8rem;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-note a {
+            color: #2c3e50;
+            text-decoration: none;
+            border-bottom: 1px solid #cbd5df;
+            padding-bottom: 1px;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #2c3e50;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 700px) {
+            body {
+                padding: 1.2rem 0.8rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card-feature {
+                grid-column: span 1;
+            }
+            .card-feature .inner {
+                flex-direction: column;
+            }
+            .card-feature .visual-placeholder {
+                min-height: 100px;
+                width: 100%;
+            }
+            .note-strip {
+                padding: 1.4rem;
+            }
+            .card {
+                padding: 1.4rem 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="hero">
+        <h1>关于 wtt 的简明指南</h1>
+        <div class="sub">信息卡片式 · 访问提醒与实用场景</div>
+        <span class="badge">📌 页面存档 · 2025</span>
+    </header>
+
+    <!-- 主视觉 + 用途卡片区（网格） -->
+    <div class="card-grid">
+        <!-- 主视觉卡片（两列宽） -->
+        <div class="card-feature">
+            <div class="inner">
+                <div class="visual-placeholder">
+                    ⚙️ 索引 / 导航示意<br><span style="font-size:0.82rem; color:#6e7f8e;">模块化概述</span>
+                </div>
+                <div class="text-block">
+                    <h2>wtt 索引与信息结构</h2>
+                    <p>你可以将 <a href="https://cn-index-wtt.com" style="color:#1e2a36; text-decoration: underline; text-decoration-color:#cbd5df; text-underline-offset:3px;">wtt</a> 看作一组经过整理的索引节点，它帮助你在信息层级间定位。页面不强调复杂的仪表盘，而是提供一种轻量化的浏览起点。</p>
+                    <p>下方卡片归纳了常见的用途与适用场景，方便你快速评估是否符合当下需求。</p>
+                    <div class="link-sentence">
+                        <span style="background: #eef2f6; padding:0.05rem 0.6rem; border-radius: 20px; font-size:0.85rem;">🔗 直接访问 <a href="https://cn-index-wtt.com" style="color:#1e2a36; font-weight:450; text-decoration:none; border-bottom:1px solid #b8c7d4;">wtt</a> 以了解完整内容</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 卡片 1：用途 -->
+        <div class="card">
+            <h3>🗂️ 常见用途</h3>
+            <ul>
+                <li>快速定位索引资源</li>
+                <li>查看分类节点与标签</li>
+                <li>获取结构化的信息入口</li>
+                <li>对比不同索引分支</li>
+            </ul>
+            <div class="meta-note">适用场景：资讯梳理、项目调研、内容归档</div>
+        </div>
+
+        <!-- 卡片 2：访问提示 -->
+        <div class="card">
+            <h3>📋 访问提醒</h3>
+            <ul>
+                <li>建议使用现代浏览器访问</li>
+                <li>部分页面可能依赖 JavaScript</li>
+                <li>索引数据定期更新</li>
+                <li>若无法加载可尝试刷新</li>
+            </ul>
+            <div class="meta-note">🔍 如遇异常可稍后重试</div>
+        </div>
+    </div>
+
+    <!-- 适合人群（独立区域） -->
+    <h2 class="section-title">适合哪些人</h2>
+    <div class="card-grid" style="margin-top: 0.2rem;">
+        <div class="card">
+            <h3>🧭 信息整理者</h3>
+            <p>需要结构化的索引来梳理碎片内容，wtt 提供了一种轻索引思路，适合个人或小型团队参考。</p>
+        </div>
+        <div class="card">
+            <h3>🔎 调研与学习者</h3>
+            <p>在信息收集阶段，索引页可以帮助你快速浏览分类框架，节省从头整理的时间。</p>
+        </div>
+        <div class="card">
+            <h3>⚙️ 工具探索者</h3>
+            <p>如果你对不同索引或目录型页面感兴趣，可以看看 wtt 的组织方式和内容粒度。</p>
+        </div>
+    </div>
+
+    <!-- 自然链接段落 + FAQ 摘要 -->
+    <div class="note-strip">
+        <h3>📌 使用前可以了解</h3>
+        <div class="faq-item"><strong>wtt 是什么类型的页面？</strong> 它是一个索引节点页面，用于展示分类信息与链接结构，不包含用户注册或数据提交功能。</div>
+        <div class="faq-item"><strong>可以直接使用吗？</strong> 是的，访问 <a href="https://cn-index-wtt.com" style="color:#1e2a36; text-decoration: underline; text-decoration-color:#cbd5df; text-underline-offset:3px;">wtt</a> 即可看到当前索引内容，无需额外配置。</div>
+        <div class="faq-item"><strong>内容更新频率？</strong> 索引条目会不定期调整，建议以实际页面为准。</div>
+        <div class="faq-item" style="border-bottom: none;"><strong>遇到访问问题？</strong> 可先检查网络连接，或清除浏览器缓存后重试。</div>
+        <p style="margin-top: 1rem; font-size:0.9rem; color:#5d6f7e;">🔹 更多细节请直接浏览 <a href="https://cn-index-wtt.com" style="color:#1e2a36; text-decoration: none; border-bottom: 1px solid #b8c7d4;">wtt</a> 页面，信息以实际展示为准。</p>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer-note">
+        <p>索引参考 · <a href="https://cn-index-wtt.com">wtt</a> · 内容仅供信息参考，不构成任何承诺。</p>
+        <p style="margin-top: 0.3rem; font-size:0.82rem;">本页为独立介绍页，与官方无直接关联。</p>
+    </footer>
+</div>
+</body>
+</html>
